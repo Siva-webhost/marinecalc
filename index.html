@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080f26">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MarineCalc">
+<meta name="mobile-web-app-capable" content="yes">
+<title>MarineCalc</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAuElEQVR4nGNkuPTfhgEZPGI4xkAIyDFYwZgsaJpFGBgY/AgawMDwBsZgQtNMHEBSy4ImsAlDsRzDX4ZHDMxoon4MjxhEGOQY3jDh9bMcw18UGtMlx5iwSmDThMMQ3AYQCVgwRLwXImy6HI8Q113IwKALdcXW+EDsLsClGRsfqwEEFGMTpzgMaGSA7kLsqrGIM8IzEylJmYGBgUEOkh+Y0AVI0czAgJ4O5BjecNhpHiak/8eh67YwNgCSjC/y5cJvdgAAAABJRU5ErkJggg==">
+<style>
+/* NO EXTERNAL FONTS — 100% offline safe */
+:root{
+  --fn-head: -apple-system, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+  --fn-mono: 'SF Mono', 'Fira Code', 'Consolas', 'Courier New', monospace;
+  --fn-body: -apple-system, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+  --bg:#080f26;
+  --surface:#0d1530;
+  --surface2:#111d3e;
+  --border:#1a2d5a;
+  --cyan:#00d4ff;
+  --green:#00ff9d;
+  --amber:#ffb800;
+  --text:#b8ccee;
+  --dim:#3d5580;
+  --white:#e8f0ff;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bot:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{height:100%;overflow:hidden}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:var(--fn-body);
+  height:100%;overflow:hidden;
+  display:flex;flex-direction:column;
+  padding-top:var(--safe-top);padding-bottom:var(--safe-bot);
+}
+.bg-layer{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
+.bg-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(0,212,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.04) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+.bg-glow{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,80,255,0.08) 0%,transparent 70%);top:-100px;left:-100px;animation:gm 12s ease-in-out infinite alternate;}
+.bg-glow2{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,0.05) 0%,transparent 70%);bottom:-80px;right:-80px;animation:gm2 15s ease-in-out infinite alternate;}
+@keyframes gm{0%{transform:translate(0,0)}100%{transform:translate(60px,80px)}}
+@keyframes gm2{0%{transform:translate(0,0)}100%{transform:translate(-40px,-60px)}}
+
+/* HEADER */
+.header{
+  position:relative;z-index:10;
+  background:linear-gradient(180deg,rgba(0,20,60,0.96) 0%,rgba(8,15,38,0.99) 100%);
+  border-bottom:1px solid var(--border);
+  padding:12px 16px 0;flex-shrink:0;
+}
+.hdr-main{display:flex;align-items:center;gap:12px;padding-bottom:12px;}
+.app-ico{
+  width:40px;height:40px;border-radius:10px;
+  background:linear-gradient(135deg,#0a1a4a,#0d2060);
+  border:1px solid rgba(0,212,255,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;box-shadow:0 0 16px rgba(0,212,255,0.15);flex-shrink:0;
+}
+.app-name{
+  font-family:var(--fn-head);font-size:18px;font-weight:800;
+  color:var(--cyan);letter-spacing:3px;text-transform:uppercase;
+  text-shadow:0 0 20px rgba(0,212,255,0.4);line-height:1;
+}
+.app-sub{font-family:var(--fn-mono);font-size:9px;color:var(--dim);letter-spacing:1.5px;margin-top:3px;}
+.status-pills{display:flex;gap:6px;margin-left:auto;}
+.pill{
+  font-family:var(--fn-mono);font-size:8px;padding:3px 7px;border-radius:20px;
+  letter-spacing:1px;display:flex;align-items:center;gap:3px;
+}
+.p-grn{background:rgba(0,255,157,0.08);border:1px solid rgba(0,255,157,0.25);color:var(--green);}
+.p-cyn{background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.25);color:var(--cyan);}
+.pill::before{content:'●';animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+
+/* TABS */
+.tabs{
+  display:flex;overflow-x:auto;gap:0;
+  border-bottom:1px solid var(--border);
+  scrollbar-width:none;margin:0 -16px;padding:0 16px;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex-shrink:0;font-family:var(--fn-body);font-size:10px;font-weight:700;
+  letter-spacing:1.2px;text-transform:uppercase;color:var(--dim);
+  padding:9px 13px;background:transparent;border:none;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  cursor:pointer;transition:all 0.2s;white-space:nowrap;
+}
+.tab.active{color:var(--cyan);border-bottom-color:var(--cyan);text-shadow:0 0 8px rgba(0,212,255,0.5);}
+.tab:active{opacity:0.7;}
+
+/* SCROLL */
+.scroll{
+  flex:1;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  position:relative;z-index:5;padding:14px 14px 30px;
+}
+.scroll::-webkit-scrollbar{display:none}
+
+/* CARDS */
+.card{
+  background:linear-gradient(135deg,var(--surface) 0%,rgba(13,21,48,0.97) 100%);
+  border:1px solid var(--border);border-radius:14px;
+  padding:16px;margin-bottom:12px;
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;width:4px;height:100%;
+  background:linear-gradient(180deg,var(--cyan),rgba(0,212,255,0.08));
+  border-radius:14px 0 0 14px;
+}
+.cg::before{background:linear-gradient(180deg,var(--green),rgba(0,255,157,0.08));}
+.ca::before{background:linear-gradient(180deg,var(--amber),rgba(255,184,0,0.08));}
+
+.clabel{
+  font-family:var(--fn-mono);font-size:9px;font-weight:700;
+  letter-spacing:2px;color:var(--dim);text-transform:uppercase;
+  margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+.cico{font-size:14px;}
+
+/* INPUTS */
+.irow{display:flex;gap:8px;align-items:stretch;margin-bottom:10px;}
+.num{
+  flex:1;background:var(--surface2);border:1.5px solid var(--border);
+  border-radius:10px;color:var(--cyan);
+  font-family:var(--fn-mono);font-size:24px;
+  padding:10px 14px;outline:none;
+  transition:border-color 0.2s,box-shadow 0.2s;
+  -webkit-appearance:none;min-width:0;
+}
+.num:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,212,255,0.08);}
+.num::placeholder{color:var(--dim);}
+.sel{
+  background:var(--surface2);border:1.5px solid var(--border);
+  border-radius:10px;color:var(--text);
+  font-family:var(--fn-body);font-size:12px;font-weight:600;
+  padding:10px 8px;outline:none;min-width:96px;
+  cursor:pointer;-webkit-appearance:none;appearance:none;
+  text-align:center;transition:border-color 0.2s;
+}
+.sel:focus{border-color:var(--cyan);}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0;}
+.chip{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:20px;padding:5px 11px;
+  font-family:var(--fn-mono);font-size:9px;
+  color:var(--dim);cursor:pointer;transition:all 0.15s;letter-spacing:0.5px;
+}
+.chip.on{background:rgba(0,212,255,0.1);border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 8px rgba(0,212,255,0.15);}
+.chip:active{transform:scale(0.95);}
+
+.lrow{display:flex;align-items:center;gap:8px;margin:8px 0 5px;}
+.flabel{font-family:var(--fn-body);font-size:10px;font-weight:600;letter-spacing:1px;color:var(--dim);text-transform:uppercase;white-space:nowrap;}
+.sml{
+  flex:1;background:var(--surface2);border:1.5px solid var(--border);
+  border-radius:8px;color:var(--amber);
+  font-family:var(--fn-mono);font-size:16px;
+  padding:7px 11px;outline:none;-webkit-appearance:none;
+  transition:border-color 0.2s;
+}
+.sml:focus{border-color:var(--amber);}
+
+/* RESULTS */
+.res{display:flex;flex-direction:column;gap:5px;margin-top:10px;}
+.rrow{
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--surface2);border-radius:8px;padding:8px 12px;
+  border:1px solid transparent;cursor:pointer;
+  transition:border-color 0.12s,background 0.12s;gap:8px;
+}
+.rrow:active{border-color:var(--cyan);background:rgba(0,212,255,0.04);}
+.rlabel{font-family:var(--fn-body);font-size:11px;font-weight:500;color:var(--dim);letter-spacing:0.5px;flex-shrink:0;}
+.rval{font-family:var(--fn-mono);font-size:14px;color:var(--text);text-align:right;word-break:break-all;}
+.rval.hi{color:var(--green);text-shadow:0 0 8px rgba(0,255,157,0.2);}
+.rsep{font-family:var(--fn-mono);font-size:9px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;padding:3px 0 2px;border-top:1px solid var(--border);margin-top:2px;}
+
+.formula{
+  font-family:var(--fn-mono);font-size:9px;color:var(--dim);margin-top:10px;
+  padding:7px 10px;background:rgba(255,184,0,0.04);
+  border-left:2px solid rgba(255,184,0,0.25);border-radius:0 6px 6px 0;line-height:1.6;
+}
+
+/* SEC HDR */
+.shdr{
+  font-family:var(--fn-mono);font-size:9px;font-weight:700;
+  letter-spacing:2.5px;color:rgba(0,212,255,0.45);text-transform:uppercase;
+  margin:16px 0 8px;display:flex;align-items:center;gap:10px;
+}
+.shdr::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent);}
+
+/* PHASE */
+.phrow{display:flex;gap:6px;margin-top:6px;}
+.phchip{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:8px;padding:6px 14px;
+  font-family:var(--fn-body);font-size:11px;font-weight:700;
+  color:var(--dim);cursor:pointer;transition:all 0.15s;letter-spacing:1px;
+}
+.phchip.on{background:rgba(0,255,157,0.08);border-color:var(--green);color:var(--green);}
+
+/* PANELS */
+.pan{display:none;}
+.pan.active{display:block;}
+
+/* REFERENCE TABLES */
+.rt{width:100%;border-collapse:collapse;font-size:11px;}
+.rt th{
+  text-align:left;padding:7px 10px;
+  background:rgba(0,212,255,0.06);color:var(--cyan);
+  font-family:var(--fn-body);font-size:9px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--border);
+}
+.rt td{
+  padding:7px 10px;border-bottom:1px solid rgba(26,45,90,0.4);
+  font-family:var(--fn-body);color:var(--text);vertical-align:middle;
+}
+.rt tr:last-child td{border-bottom:none;}
+.rt tr:nth-child(even) td{background:rgba(17,29,62,0.4);}
+.bdg{display:inline-block;padding:2px 7px;border-radius:4px;font-size:9px;font-weight:700;letter-spacing:1px;}
+.be{background:rgba(255,107,53,0.15);color:#ff8a5b;}
+.bc{background:rgba(0,212,255,0.1);color:var(--cyan);}
+.bs{background:rgba(255,184,0,0.12);color:var(--amber);}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:24px;left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:var(--green);color:#080f26;
+  font-family:var(--fn-mono);font-weight:700;font-size:11px;
+  padding:9px 22px;border-radius:24px;z-index:9999;
+  transition:transform 0.3s cubic-bezier(.34,1.56,.64,1);
+  pointer-events:none;letter-spacing:2px;
+  box-shadow:0 4px 24px rgba(0,255,157,0.25);
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* INSTALL BANNER */
+.ibanner{
+  display:none;
+  background:linear-gradient(90deg,rgba(0,80,200,0.15),rgba(0,212,255,0.08));
+  border:1px solid rgba(0,212,255,0.2);border-radius:10px;
+  padding:11px 14px;margin-bottom:12px;align-items:center;gap:10px;
+}
+.ibanner.show{display:flex;}
+.itext{flex:1;font-size:11px;font-weight:500;line-height:1.4;}
+.itext strong{color:var(--cyan);font-family:var(--fn-mono);font-size:10px;}
+.ibtn{
+  background:var(--cyan);color:#080f26;border:none;border-radius:7px;
+  padding:7px 13px;font-family:var(--fn-body);font-size:11px;font-weight:800;
+  cursor:pointer;white-space:nowrap;flex-shrink:0;
+}
+.ixbtn{background:none;border:none;color:var(--dim);cursor:pointer;font-size:16px;padding:0 2px;}
+</style>
+</head>
+<body>
+
+<div class="bg-layer">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <div class="bg-glow2"></div>
+</div>
+
+<div class="header">
+  <div class="hdr-main">
+    <div class="app-ico">⚓</div>
+    <div>
+      <div class="app-name">MarineCalc</div>
+      <div class="app-sub">ETO &amp; ENGINE ROOM · OFFLINE</div>
+    </div>
+    <div class="status-pills">
+      <div class="pill p-grn">OFFLINE</div>
+      <div class="pill p-cyn">v2.1</div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="sc('vol',this)">VOL↔MASS</button>
+    <button class="tab" onclick="sc('pres',this)">PRESSURE</button>
+    <button class="tab" onclick="sc('temp',this)">TEMP</button>
+    <button class="tab" onclick="sc('flow',this)">FLOW</button>
+    <button class="tab" onclick="sc('pow',this)">POWER</button>
+    <button class="tab" onclick="sc('len',this)">LENGTH</button>
+    <button class="tab" onclick="sc('torq',this)">TORQUE</button>
+    <button class="tab" onclick="sc('ppm',this)">PPM</button>
+    <button class="tab" onclick="sc('misc',this)">MISC</button>
+    <button class="tab" onclick="sc('ref',this)">REF</button>
+  </div>
+</div>
+
+<div class="scroll">
+  <div id="ibanner" class="ibanner">
+    <div class="itext"><strong>ADD TO HOME SCREEN</strong><br>Tap INSTALL → icon on your home screen, fully offline</div>
+    <button class="ibtn" id="ibtnEl">INSTALL</button>
+    <button class="ixbtn" onclick="document.getElementById('ibanner').classList.remove('show')">✕</button>
+  </div>
+
+  <!-- VOL MASS -->
+  <div class="pan active" id="p-vol">
+    <div class="card">
+      <div class="clabel"><span class="cico">⚗</span> VOLUME ↔ MASS WITH DENSITY</div>
+      <div class="chips" id="dchips">
+        <div class="chip on" onclick="setD(0.825,this)">HFO 380</div>
+        <div class="chip" onclick="setD(0.840,this)">HFO 180</div>
+        <div class="chip" onclick="setD(0.820,this)">MGO/MDO</div>
+        <div class="chip" onclick="setD(0.500,this)">LNG</div>
+        <div class="chip" onclick="setD(0.791,this)">METHANOL</div>
+        <div class="chip" onclick="setD(1.025,this)">SEAWATER</div>
+        <div class="chip" onclick="setD(1.000,this)">F.WATER</div>
+        <div class="chip" onclick="setD(0.870,this)">LUBE OIL</div>
+        <div class="chip" onclick="setD(0.910,this)">HYD OIL</div>
+        <div class="chip" onclick="setD(0.730,this)">DIESEL</div>
+        <div class="chip" onclick="setD(null,this)">CUSTOM ✏</div>
+      </div>
+      <div class="lrow"><span class="flabel">ρ (t/m³)</span>
+        <input class="sml" id="dval" type="number" value="0.825" step="0.001" oninput="cVM()">
+      </div>
+      <div class="irow">
+        <input class="num" id="vmn" type="number" placeholder="0.00" oninput="cVM()" inputmode="decimal">
+        <select class="sel" id="vmu" onchange="cVM()">
+          <optgroup label="— Volume —">
+            <option value="m3">m³</option>
+            <option value="L">Litres</option>
+            <option value="bbl">BBL</option>
+            <option value="gal_us">US Gal</option>
+            <option value="gal_uk">UK Gal</option>
+            <option value="cf">ft³</option>
+          </optgroup>
+          <optgroup label="— Mass —">
+            <option value="mt">M.Tonnes</option>
+            <option value="kg">kg</option>
+            <option value="lb">lb</option>
+            <option value="lt">Long Ton</option>
+            <option value="st">Short Ton</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="res" id="vmr"></div>
+      <div class="formula">Mass(MT) = Vol(m³) × ρ | 1 BBL = 0.158987 m³ | Tap result to copy</div>
+    </div>
+    <div class="shdr">Pure Volume</div>
+    <div class="card cg">
+      <div class="clabel"><span class="cico">📦</span> VOLUME ONLY</div>
+      <div class="irow">
+        <input class="num" id="voln" type="number" placeholder="0.00" oninput="cVol()" inputmode="decimal">
+        <select class="sel" id="volu" onchange="cVol()">
+          <option value="m3">m³</option><option value="L">Litres</option><option value="mL">mL</option>
+          <option value="bbl">BBL</option><option value="gal_us">US Gal</option>
+          <option value="gal_uk">UK Gal</option><option value="cf">ft³</option><option value="in3">in³</option>
+        </select>
+      </div>
+      <div class="res" id="volr"></div>
+    </div>
+    <div class="shdr">Pure Mass</div>
+    <div class="card ca">
+      <div class="clabel"><span class="cico">⚖</span> MASS / WEIGHT</div>
+      <div class="irow">
+        <input class="num" id="massn" type="number" placeholder="0.00" oninput="cMass()" inputmode="decimal">
+        <select class="sel" id="massu" onchange="cMass()">
+          <option value="mt">M.Tonnes</option><option value="kg">kg</option><option value="g">grams</option>
+          <option value="lb">lb</option><option value="lt">Long Ton</option><option value="st">Short Ton</option>
+        </select>
+      </div>
+      <div class="res" id="massr"></div>
+    </div>
+  </div>
+
+  <!-- PRESSURE -->
+  <div class="pan" id="p-pres">
+    <div class="card">
+      <div class="clabel"><span class="cico">🔩</span> PRESSURE</div>
+      <div class="irow">
+        <input class="num" id="presn" type="number" placeholder="0.00" oninput="cPres()" inputmode="decimal">
+        <select class="sel" id="presu" onchange="cPres()">
+          <option value="bar">bar</option><option value="mbar">mbar</option>
+          <option value="Pa">Pa</option><option value="kPa">kPa</option><option value="MPa">MPa</option>
+          <option value="psi">psi</option><option value="kgcm2">kgf/cm²</option><option value="atm">atm</option>
+          <option value="mmHg">mmHg</option><option value="inHg">inHg</option>
+          <option value="mmH2O">mmH₂O</option><option value="mH2O">mH₂O</option><option value="inH2O">inH₂O</option>
+        </select>
+      </div>
+      <div class="res" id="presr"></div>
+      <div class="formula">1 bar = 14.504 psi = 1.0197 kgf/cm² = 10197 mmH₂O = 750.06 mmHg</div>
+    </div>
+  </div>
+
+  <!-- TEMP -->
+  <div class="pan" id="p-temp">
+    <div class="card">
+      <div class="clabel"><span class="cico">🌡</span> TEMPERATURE</div>
+      <div class="irow">
+        <input class="num" id="tempn" type="number" placeholder="0.00" oninput="cTemp()" inputmode="decimal">
+        <select class="sel" id="tempu" onchange="cTemp()">
+          <option value="C">°C</option><option value="F">°F</option>
+          <option value="K">K</option><option value="R">°R</option>
+        </select>
+      </div>
+      <div class="res" id="tempr"></div>
+      <div class="formula">°F = (°C × 9/5)+32 | K = °C+273.15 | °R = K × 9/5</div>
+    </div>
+  </div>
+
+  <!-- FLOW -->
+  <div class="pan" id="p-flow">
+    <div class="card">
+      <div class="clabel"><span class="cico">💧</span> FLOW RATE</div>
+      <div class="irow">
+        <input class="num" id="flown" type="number" placeholder="0.00" oninput="cFlow()" inputmode="decimal">
+        <select class="sel" id="flowu" onchange="cFlow()">
+          <option value="m3h">m³/h</option><option value="m3min">m³/min</option><option value="m3s">m³/s</option>
+          <option value="Lh">L/h</option><option value="Lmin">L/min</option><option value="Ls">L/s</option>
+          <option value="gpm_us">US GPM</option><option value="gph_us">US GPH</option>
+          <option value="gpm_uk">UK GPM</option><option value="bblday">BBL/day</option>
+          <option value="MTday">MT/day</option><option value="kgh">kg/h</option>
+        </select>
+      </div>
+      <div class="lrow"><span class="flabel">ρ (t/m³)</span>
+        <input class="sml" id="flowd" type="number" value="0.825" step="0.001" oninput="cFlow()">
+      </div>
+      <div class="res" id="flowr"></div>
+    </div>
+  </div>
+
+  <!-- POWER -->
+  <div class="pan" id="p-pow">
+    <div class="card">
+      <div class="clabel"><span class="cico">⚡</span> POWER</div>
+      <div class="irow">
+        <input class="num" id="pown" type="number" placeholder="0.00" oninput="cPow()" inputmode="decimal">
+        <select class="sel" id="powu" onchange="cPow()">
+          <option value="kW">kW</option><option value="W">W</option><option value="MW">MW</option>
+          <option value="hp_m">hp (metric)</option><option value="hp_uk">hp (UK)</option>
+          <option value="BTUh">BTU/h</option><option value="kcalh">kcal/h</option>
+        </select>
+      </div>
+      <div class="res" id="powr"></div>
+    </div>
+    <div class="shdr">Energy</div>
+    <div class="card cg">
+      <div class="clabel"><span class="cico">🔋</span> ENERGY</div>
+      <div class="irow">
+        <input class="num" id="enern" type="number" placeholder="0.00" oninput="cEner()" inputmode="decimal">
+        <select class="sel" id="eneru" onchange="cEner()">
+          <option value="kWh">kWh</option><option value="MWh">MWh</option>
+          <option value="J">Joules</option><option value="kJ">kJ</option><option value="MJ">MJ</option>
+          <option value="BTU">BTU</option><option value="kcal">kcal</option>
+        </select>
+      </div>
+      <div class="res" id="enerr"></div>
+    </div>
+  </div>
+
+  <!-- LENGTH -->
+  <div class="pan" id="p-len">
+    <div class="card">
+      <div class="clabel"><span class="cico">📏</span> LENGTH</div>
+      <div class="irow">
+        <input class="num" id="lenn" type="number" placeholder="0.00" oninput="cLen()" inputmode="decimal">
+        <select class="sel" id="lenu" onchange="cLen()">
+          <option value="m">metres</option><option value="cm">cm</option><option value="mm">mm</option>
+          <option value="km">km</option><option value="ft">feet</option><option value="in">inches</option>
+          <option value="yd">yards</option><option value="nm">Naut.Mile</option>
+          <option value="mi">Stat.Mile</option><option value="fm">fathom</option>
+        </select>
+      </div>
+      <div class="res" id="lenr"></div>
+    </div>
+    <div class="shdr">Speed</div>
+    <div class="card cg">
+      <div class="clabel"><span class="cico">🚢</span> SPEED</div>
+      <div class="irow">
+        <input class="num" id="spdn" type="number" placeholder="0.00" oninput="cSpd()" inputmode="decimal">
+        <select class="sel" id="spdu" onchange="cSpd()">
+          <option value="kn">Knots</option><option value="kmh">km/h</option>
+          <option value="ms">m/s</option><option value="mph">mph</option>
+        </select>
+      </div>
+      <div class="res" id="spdr"></div>
+    </div>
+  </div>
+
+  <!-- TORQUE -->
+  <div class="pan" id="p-torq">
+    <div class="card">
+      <div class="clabel"><span class="cico">🔧</span> TORQUE</div>
+      <div class="irow">
+        <input class="num" id="torqn" type="number" placeholder="0.00" oninput="cTorq()" inputmode="decimal">
+        <select class="sel" id="torqu" onchange="cTorq()">
+          <option value="Nm">N·m</option><option value="kNm">kN·m</option>
+          <option value="ftlb">ft·lb</option><option value="inlb">in·lb</option>
+          <option value="kgm">kgf·m</option><option value="kgcm">kgf·cm</option>
+        </select>
+      </div>
+      <div class="res" id="torqr"></div>
+    </div>
+  </div>
+
+  <!-- PPM -->
+  <div class="pan" id="p-ppm">
+    <div class="card">
+      <div class="clabel"><span class="cico">🧪</span> PPM / CONCENTRATION</div>
+      <div class="irow">
+        <input class="num" id="ppmn" type="number" placeholder="0.00" oninput="cPPM()" inputmode="decimal">
+        <select class="sel" id="ppmu" onchange="cPPM()">
+          <option value="ppm">ppm</option><option value="ppb">ppb</option><option value="ppt">ppt</option>
+          <option value="percent">%</option><option value="gL">g/L</option>
+          <option value="mgL">mg/L</option><option value="ugL">µg/L</option><option value="mgkg">mg/kg</option>
+        </select>
+      </div>
+      <div class="res" id="ppmr"></div>
+      <div class="formula">1 ppm = 1 mg/L = 0.0001% = 1000 ppb | Boiler Cl⁻ &lt;100 ppm | OWS &lt;15 ppm</div>
+    </div>
+    <div class="shdr">Salinity</div>
+    <div class="card cg">
+      <div class="clabel"><span class="cico">🌊</span> SALINITY / CONDUCTIVITY</div>
+      <div class="irow">
+        <input class="num" id="saln" type="number" placeholder="0.00" oninput="cSal()" inputmode="decimal">
+        <select class="sel" id="salu" onchange="cSal()">
+          <option value="ppt_s">‰ PSU</option><option value="ppm_s">ppm</option>
+          <option value="pct_s">%</option><option value="mScm">mS/cm</option>
+        </select>
+      </div>
+      <div class="res" id="salr"></div>
+      <div class="formula">Seawater ≈ 35‰ = 35000 ppm ≈ 53 mS/cm | FWG &lt;5 ppm</div>
+    </div>
+  </div>
+
+  <!-- MISC -->
+  <div class="pan" id="p-misc">
+    <div class="card">
+      <div class="clabel"><span class="cico">⛽</span> FUEL CONSUMPTION (SFOC)</div>
+      <div class="lrow"><span class="flabel">Power (kW)</span><input class="sml" id="fcpw" type="number" placeholder="12000" oninput="cFuel()"></div>
+      <div class="lrow"><span class="flabel">SFOC g/kWh</span><input class="sml" id="fcsf" type="number" placeholder="185" oninput="cFuel()"></div>
+      <div class="lrow"><span class="flabel">Hours</span><input class="sml" id="fchr" type="number" value="24" oninput="cFuel()"></div>
+      <div class="lrow"><span class="flabel">ρ (t/m³)</span><input class="sml" id="fcd" type="number" value="0.825" step="0.001" oninput="cFuel()"></div>
+      <div class="res" id="fcr"></div>
+      <div class="formula">Fuel(MT) = kW × SFOC × Hours ÷ 1,000,000</div>
+    </div>
+    <div class="shdr">Electrical Calculator</div>
+    <div class="card cg">
+      <div class="clabel"><span class="cico">⚡</span> OHM'S LAW / POWER</div>
+      <div class="lrow"><span class="flabel">Voltage (V)</span><input class="sml" id="elv" type="number" placeholder="440" oninput="cElec()"></div>
+      <div class="lrow"><span class="flabel">Current (A)</span><input class="sml" id="ela" type="number" placeholder="50" oninput="cElec()"></div>
+      <div class="lrow"><span class="flabel">Power Factor</span><input class="sml" id="elpf" type="number" value="0.85" step="0.01" min="0" max="1" oninput="cElec()"></div>
+      <div class="phrow">
+        <div class="phchip on" id="ph1" onclick="sPh(1)">1-Phase</div>
+        <div class="phchip" id="ph3" onclick="sPh(3)">3-Phase</div>
+      </div>
+      <div class="res" id="elr"></div>
+      <div class="formula">3φ: P = √3·V·I·PF | 1φ: P = V·I·PF | R = V/I</div>
+    </div>
+    <div class="shdr">Tank Sounding</div>
+    <div class="card ca">
+      <div class="clabel"><span class="cico">📐</span> TANK → VOLUME/MASS</div>
+      <div class="lrow"><span class="flabel">Length (m)</span><input class="sml" id="tkl" type="number" placeholder="20" oninput="cTank()"></div>
+      <div class="lrow"><span class="flabel">Width (m)</span><input class="sml" id="tkw" type="number" placeholder="10" oninput="cTank()"></div>
+      <div class="lrow"><span class="flabel">Sounding (m)</span><input class="sml" id="tks" type="number" placeholder="5" oninput="cTank()"></div>
+      <div class="lrow"><span class="flabel">ρ (t/m³)</span><input class="sml" id="tkd" type="number" value="0.825" step="0.001" oninput="cTank()"></div>
+      <div class="res" id="tkr"></div>
+    </div>
+    <div class="shdr">RPM / Angular</div>
+    <div class="card">
+      <div class="clabel"><span class="cico">🔁</span> RPM CONVERTER</div>
+      <div class="irow">
+        <input class="num" id="rpmn" type="number" placeholder="0.00" oninput="cRPM()" inputmode="decimal">
+        <select class="sel" id="rpmu" onchange="cRPM()">
+          <option value="rpm">RPM</option><option value="rps">RPS</option>
+          <option value="rph">RPH</option><option value="rads">rad/s</option><option value="degmin">°/min</option>
+        </select>
+      </div>
+      <div class="res" id="rpmr"></div>
+    </div>
+  </div>
+
+  <!-- REFERENCE -->
+  <div class="pan" id="p-ref">
+    <div class="card">
+      <div class="clabel"><span class="cico">🛢</span> FUEL DENSITY (15°C)</div>
+      <table class="rt">
+        <tr><th>Fuel</th><th>ρ (t/m³)</th><th>Use</th></tr>
+        <tr><td>HFO RMG 380</td><td>0.820–0.845</td><td><span class="bdg be">MAIN</span></td></tr>
+        <tr><td>HFO RME 180</td><td>0.835–0.845</td><td><span class="bdg be">MAIN</span></td></tr>
+        <tr><td>VLSFO 0.5%S</td><td>0.850–0.900</td><td><span class="bdg bc">IMO2020</span></td></tr>
+        <tr><td>MGO / MDO</td><td>0.820–0.845</td><td><span class="bdg be">AUX</span></td></tr>
+        <tr><td>LNG (liquid)</td><td>0.430–0.470</td><td><span class="bdg bc">DF</span></td></tr>
+        <tr><td>Methanol</td><td>0.791</td><td><span class="bdg bc">DF</span></td></tr>
+        <tr><td>Lube Oil</td><td>0.860–0.900</td><td><span class="bdg be">ENGINE</span></td></tr>
+        <tr><td>Hydraulic Oil</td><td>0.870–0.920</td><td><span class="bdg be">DECK</span></td></tr>
+      </table>
+    </div>
+    <div class="card ca">
+      <div class="clabel"><span class="cico">💧</span> WATER QUALITY LIMITS</div>
+      <table class="rt">
+        <tr><th>Parameter</th><th>Limit</th><th>Sys</th></tr>
+        <tr><td>Boiler pH</td><td>10.5–11.5</td><td><span class="bdg be">BLRM</span></td></tr>
+        <tr><td>Boiler P-Alk</td><td>100–300 ppm</td><td><span class="bdg be">BLRM</span></td></tr>
+        <tr><td>Boiler Cl⁻</td><td>&lt;100 ppm</td><td><span class="bdg be">BLRM</span></td></tr>
+        <tr><td>Feed pH</td><td>6.5–8.5</td><td><span class="bdg be">FEED</span></td></tr>
+        <tr><td>Feed Cl⁻</td><td>&lt;5 ppm</td><td><span class="bdg be">FEED</span></td></tr>
+        <tr><td>FWG TDS</td><td>&lt;5 ppm / &lt;12µS</td><td><span class="bdg bs">POT</span></td></tr>
+        <tr><td>Cooling pH</td><td>7.5–9.0</td><td><span class="bdg be">CW</span></td></tr>
+        <tr><td>OWS</td><td>&lt;15 ppm oil</td><td><span class="bdg bs">MARPOL</span></td></tr>
+        <tr><td>Potable Cl₂</td><td>0.2–0.5 ppm</td><td><span class="bdg bs">DRINK</span></td></tr>
+        <tr><td>BWTS (D-2)</td><td>&lt;10 org/m³</td><td><span class="bdg bs">BWM</span></td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="clabel"><span class="cico">🔩</span> ENGINE ROOM PRESSURES</div>
+      <table class="rt">
+        <tr><th>System</th><th>Typical</th></tr>
+        <tr><td>ME LO Inlet</td><td>3.5–5.0 bar</td></tr>
+        <tr><td>ME FO Inlet</td><td>7–9 bar</td></tr>
+        <tr><td>ME HT Cooling</td><td>2.5–4.0 bar</td></tr>
+        <tr><td>Scavenge Air</td><td>1.5–3.0 bar</td></tr>
+        <tr><td>Main Air Start</td><td>25–30 bar</td></tr>
+        <tr><td>Control Air</td><td>6.5–8.0 bar</td></tr>
+        <tr><td>Aux Boiler Steam</td><td>7–9 bar</td></tr>
+        <tr><td>Steering Hyd</td><td>150–200 bar</td></tr>
+        <tr><td>Cargo Pump</td><td>5–10 bar</td></tr>
+        <tr><td>Fire Main</td><td>≥5.5 bar</td></tr>
+      </table>
+    </div>
+    <div class="card cg">
+      <div class="clabel"><span class="cico">⚡</span> ELECTRICAL REFERENCE</div>
+      <table class="rt">
+        <tr><th>System</th><th>Spec</th></tr>
+        <tr><td>Main Switchboard</td><td>440V / 60Hz 3φ</td></tr>
+        <tr><td>Emergency SB</td><td>440V / 60Hz</td></tr>
+        <tr><td>Lighting</td><td>220V / 60Hz</td></tr>
+        <tr><td>Control / GMDSS</td><td>24V DC</td></tr>
+        <tr><td>Start Battery</td><td>24V DC</td></tr>
+        <tr><td>Min Insulation R</td><td>≥1 MΩ</td></tr>
+        <tr><td>Shaft Generator</td><td>440V variable</td></tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">COPIED ✓</div>
+
+<script>
+const f=(n,d=4)=>{
+  if(!isFinite(n)||isNaN(n))return'—';
+  if(n===0)return'0';
+  if(Math.abs(n)>=0.001&&Math.abs(n)<1e7)return parseFloat(n.toPrecision(d)).toString();
+  return n.toExponential(3);
+};
+
+const rows=(id,data)=>{
+  document.getElementById(id).innerHTML=data.map(([l,v])=>
+    l==='---'?`<div class="rsep">${v}</div>`:
+    `<div class="rrow" onclick="cp('${String(v).replace(/'/g,"\\'")}')">
+      <span class="rlabel">${l}</span>
+      <span class="rval ${v!=='—'?'hi':''}">${v}</span>
+    </div>`
+  ).join('');
+};
+
+const cp=v=>{
+  try{navigator.clipboard.writeText(v)}catch(e){}
+  const t=document.getElementById('toast');
+  t.classList.add('show');clearTimeout(t._t);
+  t._t=setTimeout(()=>t.classList.remove('show'),1500);
+};
+
+function sc(id,el){
+  document.querySelectorAll('.pan').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('p-'+id).classList.add('active');
+  el.classList.add('active');
+  document.querySelector('.scroll').scrollTop=0;
+}
+
+function setD(val,el){
+  document.querySelectorAll('#dchips .chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  if(val!==null)document.getElementById('dval').value=val;
+  cVM();
+}
+
+const V2M={m3:1,L:1e-3,mL:1e-6,bbl:.158987,gal_us:.00378541,gal_uk:.00454609,cf:.0283168,in3:1.63871e-5};
+const M2T={mt:1,kg:1e-3,g:1e-6,lb:4.53592e-4,lt:1.01605,st:.907185};
+const P2Pa={bar:1e5,mbar:100,Pa:1,kPa:1e3,MPa:1e6,psi:6894.76,kgcm2:98066.5,atm:101325,mmHg:133.322,inHg:3386.39,mmH2O:9.80665,mH2O:9806.65,inH2O:249.089};
+const F2S={m3h:1/3600,m3min:1/60,m3s:1,Lh:1/3600000,Lmin:1/60000,Ls:.001,gpm_us:6.30902e-5,gph_us:1.0485e-6,gpm_uk:7.57682e-5,bblday:1.84013e-6};
+const PW2K={kW:1,W:.001,MW:1000,hp_m:.73550,hp_uk:.74570,BTUh:2.93071e-4,kcalh:1.16222e-3};
+const EN2K={kWh:1,MWh:1000,J:2.77778e-7,kJ:2.77778e-4,MJ:.27778,BTU:2.93071e-4,kcal:1.16222e-3};
+const L2M={m:1,cm:.01,mm:.001,km:1000,ft:.3048,in:.0254,yd:.9144,nm:1852,mi:1609.34,fm:1.8288};
+const SPD={kn:.514444,kmh:.27778,ms:1,mph:.44704};
+const T2N={Nm:1,kNm:1000,ftlb:1.35582,inlb:.112985,kgm:9.80665,kgcm:.0980665};
+const PPM={ppm:1,ppb:.001,ppt:1e-6,percent:1e4,gL:1000,mgL:1,ugL:.001,mgkg:1};
+const R2S={rpm:1/60,rps:1,rph:1/3600,rads:1/(2*Math.PI),degmin:1/21600};
+
+function cVM(){
+  const v=parseFloat(document.getElementById('vmn').value),u=document.getElementById('vmu').value;
+  const rho=parseFloat(document.getElementById('dval').value)||.825;
+  if(isNaN(v)){rows('vmr',[['Enter a value','—']]);return;}
+  let m3,mt;
+  if(V2M[u]!==undefined){
+    m3=v*V2M[u];mt=m3*rho;
+    rows('vmr',[[' m³',f(m3)],['Litres',f(m3*1000)],['BBL',f(m3/.158987)],['US Gal',f(m3/.00378541)],['UK Gal',f(m3/.00454609)],['ft³',f(m3/.0283168)],
+      ['---','▼ MASS'],['Metric Tonnes',f(mt)],['kg',f(mt*1000)],['lb',f(mt*2204.62)],['Long Ton',f(mt/1.01605)],['Short Ton',f(mt/.907185)]]);
+  }else{
+    mt=v*M2T[u];m3=mt/rho;
+    rows('vmr',[['Metric Tonnes',f(mt)],['kg',f(mt*1000)],['lb',f(mt*2204.62)],['Long Ton',f(mt/1.01605)],['Short Ton',f(mt/.907185)],
+      ['---','▼ VOLUME'],['m³',f(m3)],['Litres',f(m3*1000)],['BBL',f(m3/.158987)],['US Gal',f(m3/.00378541)],['ft³',f(m3/.0283168)]]);
+  }
+}
+function cVol(){
+  const v=parseFloat(document.getElementById('voln').value),m3=v*V2M[document.getElementById('volu').value];
+  if(isNaN(v)){rows('volr',[['Enter a value','—']]);return;}
+  rows('volr',[['m³',f(m3)],['Litres',f(m3*1e3)],['mL',f(m3*1e6)],['BBL',f(m3/.158987)],['US Gal',f(m3/.00378541)],['UK Gal',f(m3/.00454609)],['ft³',f(m3/.0283168)],['in³',f(m3/1.63871e-5)]]);
+}
+function cMass(){
+  const v=parseFloat(document.getElementById('massn').value),mt=v*M2T[document.getElementById('massu').value];
+  if(isNaN(v)){rows('massr',[['Enter a value','—']]);return;}
+  rows('massr',[['Metric Tonnes',f(mt)],['kg',f(mt*1000)],['grams',f(mt*1e6)],['lb',f(mt*2204.62)],['Long Ton',f(mt/1.01605)],['Short Ton',f(mt/.907185)]]);
+}
+function cPres(){
+  const v=parseFloat(document.getElementById('presn').value),Pa=v*P2Pa[document.getElementById('presu').value];
+  if(isNaN(v)){rows('presr',[['Enter a value','—']]);return;}
+  rows('presr',[['bar',f(Pa/1e5)],['mbar',f(Pa/100)],['Pa',f(Pa)],['kPa',f(Pa/1000)],['MPa',f(Pa/1e6)],
+    ['psi',f(Pa/6894.76)],['kgf/cm²',f(Pa/98066.5)],['atm',f(Pa/101325)],
+    ['mmHg',f(Pa/133.322)],['inHg',f(Pa/3386.39)],['mmH₂O',f(Pa/9.80665)],['mH₂O',f(Pa/9806.65)],['inH₂O',f(Pa/249.089)]]);
+}
+function cTemp(){
+  const v=parseFloat(document.getElementById('tempn').value),u=document.getElementById('tempu').value;
+  if(isNaN(v)){rows('tempr',[['Enter a value','—']]);return;}
+  let c=u==='C'?v:u==='F'?(v-32)*5/9:u==='K'?v-273.15:(v-491.67)*5/9;
+  rows('tempr',[['°C',f(c)],['°F',f(c*9/5+32)],['K',f(c+273.15)],['°R',f((c+273.15)*9/5)]]);
+}
+function cFlow(){
+  const v=parseFloat(document.getElementById('flown').value),u=document.getElementById('flowu').value;
+  const rho=parseFloat(document.getElementById('flowd').value)||.825;
+  if(isNaN(v)){rows('flowr',[['Enter a value','—']]);return;}
+  let m3s=u==='MTday'?(v/rho)/86400:u==='kgh'?(v/1000/rho)/3600:v*F2S[u];
+  const h=m3s*3600;
+  rows('flowr',[['m³/h',f(h)],['m³/min',f(m3s*60)],['m³/s',f(m3s)],['L/h',f(h*1000)],['L/min',f(m3s*60000)],['L/s',f(m3s*1000)],
+    ['US GPM',f(m3s/6.30902e-5)],['US GPH',f(h/.00378541)],['UK GPM',f(m3s/7.57682e-5)],
+    ['BBL/day',f(h*24/.158987)],[`MT/day`,f(h*24*rho)],['kg/h',f(h*rho*1000)]]);
+}
+function cPow(){
+  const v=parseFloat(document.getElementById('pown').value),kW=v*PW2K[document.getElementById('powu').value];
+  if(isNaN(v)){rows('powr',[['Enter a value','—']]);return;}
+  rows('powr',[['kW',f(kW)],['W',f(kW*1000)],['MW',f(kW/1000)],['hp metric',f(kW/.73550)],['hp UK/US',f(kW/.74570)],['BTU/h',f(kW/2.93071e-4)],['kcal/h',f(kW/1.16222e-3)]]);
+}
+function cEner(){
+  const v=parseFloat(document.getElementById('enern').value),kWh=v*EN2K[document.getElementById('eneru').value];
+  if(isNaN(v)){rows('enerr',[['Enter a value','—']]);return;}
+  rows('enerr',[['kWh',f(kWh)],['MWh',f(kWh/1000)],['Joules',f(kWh*3.6e6)],['kJ',f(kWh*3600)],['MJ',f(kWh*3.6)],['BTU',f(kWh/2.93071e-4)],['kcal',f(kWh/1.16222e-3)]]);
+}
+function cLen(){
+  const v=parseFloat(document.getElementById('lenn').value),m=v*L2M[document.getElementById('lenu').value];
+  if(isNaN(v)){rows('lenr',[['Enter a value','—']]);return;}
+  rows('lenr',[['metres',f(m)],['cm',f(m*100)],['mm',f(m*1000)],['km',f(m/1000)],['feet',f(m/.3048)],['inches',f(m/.0254)],['yards',f(m/.9144)],['Naut.Miles',f(m/1852)],['Stat.Miles',f(m/1609.34)],['Fathoms',f(m/1.8288)]]);
+}
+function cSpd(){
+  const v=parseFloat(document.getElementById('spdn').value),ms=v*SPD[document.getElementById('spdu').value];
+  if(isNaN(v)){rows('spdr',[['Enter a value','—']]);return;}
+  rows('spdr',[['Knots',f(ms/.514444)],['km/h',f(ms*3.6)],['m/s',f(ms)],['mph',f(ms/.44704)]]);
+}
+function cTorq(){
+  const v=parseFloat(document.getElementById('torqn').value),Nm=v*T2N[document.getElementById('torqu').value];
+  if(isNaN(v)){rows('torqr',[['Enter a value','—']]);return;}
+  rows('torqr',[['N·m',f(Nm)],['kN·m',f(Nm/1000)],['ft·lb',f(Nm/1.35582)],['in·lb',f(Nm/.112985)],['kgf·m',f(Nm/9.80665)],['kgf·cm',f(Nm/.0980665)]]);
+}
+function cPPM(){
+  const v=parseFloat(document.getElementById('ppmn').value),ppm=v*PPM[document.getElementById('ppmu').value];
+  if(isNaN(v)){rows('ppmr',[['Enter a value','—']]);return;}
+  rows('ppmr',[['ppm (mg/L)',f(ppm)],['ppb (µg/L)',f(ppm*1000)],['ppt (ng/L)',f(ppm*1e6)],['%',f(ppm/1e4)],['g/L',f(ppm/1000)],['mg/L',f(ppm)],['µg/L',f(ppm*1000)],['mg/kg',f(ppm)]]);
+}
+function cSal(){
+  const v=parseFloat(document.getElementById('saln').value),u=document.getElementById('salu').value;
+  if(isNaN(v)){rows('salr',[['Enter a value','—']]);return;}
+  let ppt=u==='ppt_s'?v:u==='ppm_s'?v/1000:u==='pct_s'?v*10:v/1.516;
+  rows('salr',[['‰ / PSU',f(ppt)],['ppm',f(ppt*1000)],['%',f(ppt/10)],['mS/cm',f(ppt*1.516)]]);
+}
+function cFuel(){
+  const P=parseFloat(document.getElementById('fcpw').value),sf=parseFloat(document.getElementById('fcsf').value);
+  const h=parseFloat(document.getElementById('fchr').value)||24,rho=parseFloat(document.getElementById('fcd').value)||.825;
+  if(isNaN(P)||isNaN(sf)){rows('fcr',[['Fill Power & SFOC','—']]);return;}
+  const mt=P*sf*h/1e6;
+  rows('fcr',[[`Fuel (${h}h)`,f(mt)+' MT'],['Volume m³',f(mt/rho)+' m³'],['Volume Litres',f(mt/rho*1000)+' L'],['Per hour',f(mt/h)+' MT/h'],['CO₂ (×3.114)',f(mt*3.114)+' MT']]);
+}
+let _ph=1;
+function sPh(n){
+  _ph=n;
+  document.getElementById('ph1').classList.toggle('on',n===1);
+  document.getElementById('ph3').classList.toggle('on',n===3);
+  cElec();
+}
+function cElec(){
+  const V=parseFloat(document.getElementById('elv').value),I=parseFloat(document.getElementById('ela').value);
+  const pf=parseFloat(document.getElementById('elpf').value)||.85;
+  if(isNaN(V)||isNaN(I)){rows('elr',[['Fill V & A','—']]);return;}
+  const kVA=_ph===3?Math.sqrt(3)*V*I/1000:V*I/1000,kW=kVA*pf;
+  rows('elr',[[`Active (${_ph}φ)`,f(kW)+' kW'],['Apparent',f(kVA)+' kVA'],['Reactive',f(Math.sqrt(Math.max(0,kVA**2-kW**2)))+' kVAR'],['Resistance',f(V/I)+' Ω']]);
+}
+function cTank(){
+  const L=parseFloat(document.getElementById('tkl').value),W=parseFloat(document.getElementById('tkw').value);
+  const S=parseFloat(document.getElementById('tks').value),rho=parseFloat(document.getElementById('tkd').value)||.825;
+  if(isNaN(L)||isNaN(W)||isNaN(S)){rows('tkr',[['Fill all fields','—']]);return;}
+  const m3=L*W*S;
+  rows('tkr',[['Volume m³',f(m3)],['Litres',f(m3*1000)],['BBL',f(m3/.158987)],[`Mass MT`,f(m3*rho)],['Mass kg',f(m3*rho*1000)],['Long Tons',f(m3*rho/1.01605)]]);
+}
+function cRPM(){
+  const v=parseFloat(document.getElementById('rpmn').value),rps=v*R2S[document.getElementById('rpmu').value];
+  if(isNaN(v)){rows('rpmr',[['Enter a value','—']]);return;}
+  rows('rpmr',[['RPM',f(rps*60)],['RPS',f(rps)],['RPH',f(rps*3600)],['rad/s',f(rps*2*Math.PI)],['°/min',f(rps*360*60)]]);
+}
+
+// PWA INSTALL
+let _dp=null;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();_dp=e;
+  document.getElementById('ibanner').classList.add('show');
+});
+document.getElementById('ibtnEl').addEventListener('click',()=>{
+  if(_dp){_dp.prompt();_dp.userChoice.then(()=>{_dp=null;document.getElementById('ibanner').classList.remove('show');});}
+});
+
+// SERVICE WORKER (inline blob — no external file needed)
+if('serviceWorker' in navigator){
+  const sw=`const C='mc-v2';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./'])));self.skipWaiting();});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim();});
+self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>caches.match('./'))));});`;
+  const url=URL.createObjectURL(new Blob([sw],{type:'application/javascript'}));
+  navigator.serviceWorker.register(url).catch(()=>{});
+}
+</script>
+</body>
+</html>
